@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+@theme {
+  --color-honey: #f2b705;
+  --color-honey-deep: #d99a00;
+  --color-amber: #b8650b;
+  --color-propolis: #2a1a0a;
+  --color-bark: #5b4330;
+  --color-leaf: #3e5c2b;
+  --color-wax: #fffdf6;
+  --color-comb: #fbeec1;
+  --color-line: #e8dcc0;
+
+  --font-display: var(--font-young-serif), Georgia, serif;
+  --font-sans: var(--font-figtree), system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    color: var(--color-propolis);
+    background: var(--color-wax);
+  }
+  body {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-leaf);
+    outline-offset: 2px;
+  }
+  input, select, textarea {
+    font: inherit;
+  }
+}
+
+@layer components {
+  .hex {
+    clip-path: polygon(25% 3%, 75% 3%, 100% 50%, 75% 97%, 25% 97%, 0% 50%);
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 999px;
+    padding: 0.75rem 1.4rem;
+    font-weight: 600;
+    transition: background-color 150ms, color 150ms;
+    cursor: pointer;
+  }
+  .btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+  .btn-primary {
+    background: var(--color-propolis);
+    color: var(--color-honey);
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: var(--color-bark);
+  }
+  .btn-outline {
+    border: 2px solid var(--color-propolis);
+    color: var(--color-propolis);
+  }
+  .btn-outline:hover {
+    background: var(--color-propolis);
+    color: var(--color-wax);
+  }
+  .field {
+    display: block;
+    width: 100%;
+    border: 1.5px solid var(--color-line);
+    border-radius: 0.6rem;
+    background: white;
+    padding: 0.7rem 0.85rem;
+  }
+  .field:focus {
+    border-color: var(--color-amber);
+    outline: none;
+    box-shadow: 0 0 0 3px rgb(242 183 5 / 0.35);
+  }
+  .label {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 0.35rem;
+  }
+  .prose-honey p { margin: 0 0 1em; line-height: 1.75; }
+  .prose-honey h2 { font-size: 1.6rem; margin: 1.6em 0 0.5em; }
+  .prose-honey h3 { font-size: 1.25rem; margin: 1.4em 0 0.4em; }
+  .prose-honey ul { list-style: disc; padding-left: 1.4em; margin-bottom: 1em; }
+  .prose-honey ol { list-style: decimal; padding-left: 1.4em; margin-bottom: 1em; }
+  .prose-honey a { color: var(--color-amber); text-decoration: underline; }
+  .prose-honey blockquote { border-left: 4px solid var(--color-honey); padding-left: 1em; font-style: italic; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
