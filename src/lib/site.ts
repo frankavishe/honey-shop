@@ -1,7 +1,7 @@
 export const site = {
   name: "Asali",
   fullName: "Asali Honey",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3333",
   whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "255700000000",
   email: "hello@asali.co.tz",
   address: "Dar es Salaam, Tanzania",

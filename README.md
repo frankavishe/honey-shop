@@ -15,7 +15,7 @@ npm install
 cp .env.example .env              # then edit the values (see below)
 npx prisma migrate dev            # creates the tables
 npm run db:seed                   # demo catalogue, shipping zones, posts and the admin user
-npm run dev                       # http://localhost:3000/en
+npm run dev                       # http://localhost:3333/en
 ```
 
 To get a database quickly with Docker:
