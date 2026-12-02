@@ -16,7 +16,7 @@
     "db:migrate": "prisma migrate dev",
     "db:seed": "tsx prisma/seed.ts",
     "db:studio": "prisma studio",
-    "simulate:payment": "tsx scripts/simulate-payment.ts"
+    "simulate:payment": "tsx --conditions=react-server scripts/simulate-payment.ts"
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"

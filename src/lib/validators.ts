@@ -52,6 +52,21 @@ export const variantSchema = z.object({
   stock: z.coerce.number().int().min(0),
 });
 
+/** Hosts allowed by next.config.ts images.remotePatterns; anything else would break next/image. */
+export function isAllowedImageUrl(url: string): boolean {
+  try {
+    const u = new URL(url);
+    return (
+      u.protocol === "https:" &&
+      (u.hostname.endsWith(".public.blob.vercel-storage.com") || u.hostname === "images.unsplash.com")
+    );
+  } catch {
+    return false;
+  }
+}
+
+const imageUrl = z.string().trim().refine(isAllowedImageUrl, "imageHost");
+
 export const productSchema = z.object({
   slug: z.string().trim().regex(/^[a-z0-9-]+$/, "slug"),
   categoryId: z.string().optional().nullable(),
@@ -60,12 +75,17 @@ export const productSchema = z.object({
   descriptionEn: z.string().trim().min(2),
   descriptionSw: z.string().trim().default(""),
   origin: z.string().trim().optional().default(""),
-  images: z.array(z.string().url()).default([]),
+  images: z.array(imageUrl).max(8).default([]),
   jarColor: z.string().regex(/^#[0-9a-fA-F]{6}$/).default("#E0A100"),
   featured: z.boolean().default(false),
   isActive: z.boolean().default(true),
-  variants: z.array(variantSchema).min(1),
+  variants: z
+    .array(variantSchema)
+    .min(1)
+    .max(20)
+    .refine((vs) => new Set(vs.map((v) => v.sku.toLowerCase())).size === vs.length, "duplicateSku"),
 });
+export type ProductData = z.output<typeof productSchema>;
 
 export const postSchema = z.object({
   slug: z.string().trim().regex(/^[a-z0-9-]+$/, "slug"),
@@ -75,6 +95,15 @@ export const postSchema = z.object({
   excerptSw: z.string().trim().default(""),
   bodyEn: z.string().default(""),
   bodySw: z.string().default(""),
-  coverImage: z.union([z.string().url(), z.literal("")]).optional(),
+  coverImage: z.union([imageUrl, z.literal("")]).optional(),
   published: z.boolean().default(false),
+});
+export type PostData = z.output<typeof postSchema>;
+
+export const shippingZoneSchema = z.object({
+  id: z.string().optional(),
+  name: z.string().trim().min(2).max(60),
+  regions: z.array(z.enum(TZ_REGIONS)).default([]),
+  feeTzs: z.coerce.number().int().min(0).max(1_000_000),
+  isDefault: z.boolean().default(false),
 });

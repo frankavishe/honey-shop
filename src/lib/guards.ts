@@ -1,4 +1,5 @@
 import "server-only";
+import { redirect } from "next/navigation";
 import { auth } from "@/auth";
 
 export class ForbiddenError extends Error {}
@@ -13,4 +14,14 @@ export async function requireAdmin() {
 export async function getUser() {
   const session = await auth();
   return session?.user ?? null;
+}
+
+/**
+ * For admin pages: redirects instead of throwing. Call in every admin page, not only the layout,
+ * because layouts are not re-rendered on client navigation.
+ */
+export async function requireAdminPage(locale: string, path = "/admin") {
+  const user = await getUser();
+  if (user?.role !== "ADMIN") redirect(`/${locale}/signin?callbackUrl=${encodeURIComponent(`/${locale}${path}`)}`);
+  return user;
 }
