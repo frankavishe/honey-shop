@@ -69,7 +69,7 @@ Replaying a callback has no effect: it is ignored and stock is not decremented t
 | `npm run dev` / `build` / `start` | Next.js |
 | `npm run lint` / `typecheck` | ESLint / `tsc --noEmit` |
 | `npm test` | Vitest unit tests (money, phone, pricing, validators, AzamPay client, callback logic, translations) |
-| `npm run test:e2e` | Playwright |
+| `npm run test:e2e` | Playwright smoke tests (needs a seeded DB). Starts `next dev` on port 3100. If a dev server for this project is already running, use `E2E_BASE_URL=http://localhost:<port> npm run test:e2e`, because Next allows only one `next dev` per project folder. |
 | `npm run db:migrate` / `db:seed` / `db:studio` | Prisma |
 
 ## Deploying to Vercel
