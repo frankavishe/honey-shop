@@ -63,6 +63,12 @@
 - [x] T029 Lint, typecheck, unit tests, production build
 - [x] T030 Vercel deployment notes (vercel.json not needed; build script runs migrations)
 
+## Phase 11: Converge (gaps found against spec)
+
+- [x] T031 [US2] Cart store unit tests tests/unit/cart.test.ts (constitution VI, T013)
+- [x] T032 [US7] Localized default share image src/app/[locale]/opengraph-image.tsx (FR-017)
+- [x] T033 E2E smoke: product → cart → checkout, cart persistence, language switch tests/e2e/shop.spec.ts (SC-001; needs seeded DB)
+
 ## Dependencies
 
 Setup → Foundational → US1 → US2 → US3; US4–US7 depend on Foundational only.
