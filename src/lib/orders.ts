@@ -178,11 +178,11 @@ async function sendPaidEmails(orderId: string) {
   const order = await db.order.findUnique({ where: { id: orderId }, include: { items: true } });
   if (!order) return;
   const confirm = orderConfirmationEmail(order, `${site.url}/${order.locale}/checkout/status/${order.id}`);
-  await sendEmail(order.email, confirm.subject, confirm.html);
+  await sendEmail(order.email, confirm.subject, confirm.html, { idempotencyKey: `order-confirmation/${order.id}` });
   const adminTo = process.env.ADMIN_NOTIFY_EMAIL;
   if (adminTo) {
     const admin = adminNewOrderEmail(order, `${site.url}/en/admin/orders/${order.id}`);
-    await sendEmail(adminTo, admin.subject, admin.html);
+    await sendEmail(adminTo, admin.subject, admin.html, { idempotencyKey: `admin-new-order/${order.id}` });
   }
 }
 
@@ -190,6 +190,6 @@ export async function sendShippedEmail(orderId: string) {
   const order = await db.order.findUnique({ where: { id: orderId }, include: { items: true } });
   if (!order) return;
   const mail = orderShippedEmail(order, `${site.url}/${order.locale}/account`);
-  await sendEmail(order.email, mail.subject, mail.html);
+  await sendEmail(order.email, mail.subject, mail.html, { idempotencyKey: `order-shipped/${order.id}` });
 }
 

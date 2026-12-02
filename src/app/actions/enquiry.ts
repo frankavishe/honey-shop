@@ -24,7 +24,7 @@ export async function submitEnquiry(_prev: EnquiryState, formData: FormData): Pr
   const to = process.env.ADMIN_NOTIFY_EMAIL;
   if (to) {
     const esc = (s: string) => s.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]!);
-    await sendEmail(to, `New ${e.type.toLowerCase()} enquiry from ${e.name}`, `<p>${esc(e.message)}</p><p>${esc(e.email ?? "")} ${esc(e.phone ?? "")} ${esc(e.company ?? "")}</p>`);
+    await sendEmail(to, `New ${e.type.toLowerCase()} enquiry from ${e.name}`, `<p>${esc(e.message)}</p><p>${esc(e.email ?? "")} ${esc(e.phone ?? "")} ${esc(e.company ?? "")}</p>`, { idempotencyKey: `enquiry-notify/${e.id}` });
   }
   return { ok: true };
 }
