@@ -74,7 +74,7 @@ Replaying a callback has no effect: it is ignored and stock is not decremented t
 
 ## Deploying to Vercel
 
-1. Import the repo into Vercel. Add **Neon** (Marketplace) for `DATABASE_URL` / `DIRECT_URL` and **Blob** for `BLOB_READ_WRITE_TOKEN`.
+1. Import the repo into Vercel. Add **Neon** (Marketplace) for `DATABASE_URL` and **Blob** for `BLOB_READ_WRITE_TOKEN`. Neon does not create `DIRECT_URL`. Add it yourself for every environment, using the value of `DATABASE_URL_UNPOOLED`. Without it, `prisma migrate deploy` fails with `P1012`.
 2. Set the remaining environment variables for Production and Preview. Preview uses the AzamPay sandbox and `AZAMPAY_MOCK=false`.
 3. Set the **Build Command** to `npm run vercel-build`, which runs `prisma migrate deploy && next build`. You don't need a `vercel.json`.
 4. After the first deploy, seed once against the production database: `DATABASE_URL=... npm run db:seed`. Then change the admin password by setting a new `ADMIN_PASSWORD` and seeding again.
