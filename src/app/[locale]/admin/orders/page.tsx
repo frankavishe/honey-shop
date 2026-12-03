@@ -40,7 +40,7 @@ export default async function AdminOrders({ params, searchParams }: P) {
       orderBy: { createdAt: "desc" },
       skip: (page - 1) * PAGE_SIZE,
       take: PAGE_SIZE,
-      include: { _count: { select: { items: true } } },
+      include: { items: { select: { quantity: true } } },
     }),
     db.order.count({ where }),
   ]);
@@ -103,7 +103,7 @@ export default async function AdminOrders({ params, searchParams }: P) {
                       {o.fullName}
                       <span className="block text-xs text-bark">{o.region}</span>
                     </td>
-                    <td className={`${td} tabular-nums`}>{o._count.items}</td>
+                    <td className={`${td} tabular-nums`}>{o.items.reduce((n, i) => n + i.quantity, 0)}</td>
                     <td className={td}><StatusBadge status={o.status} label={tStatus(o.status)} /></td>
                     <td className={`${td} text-right tabular-nums`}>{formatTZS(o.totalTzs, locale)}</td>
                   </tr>

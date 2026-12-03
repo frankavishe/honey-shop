@@ -103,7 +103,7 @@
     "waitingTitle": "Check your phone",
     "waitingBody": "Enter your mobile money PIN on {phone} to pay {amount}. This page updates automatically.",
     "paidTitle": "Payment received — thank you!",
-    "paidBody": "We're preparing your honey. A confirmation has been sent to {email}.",
+    "paidBody": "We're preparing your honey. We'll email a confirmation to {email}.",
     "failedTitle": "Payment not completed",
     "failedBody": "The payment was declined or timed out. You can try again with the same or another number.",
     "timeoutBody": "We haven't received confirmation yet. If you approved the payment, wait a moment; otherwise try again.",

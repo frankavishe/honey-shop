@@ -5,7 +5,16 @@ import { db } from "@/lib/db";
 import { formatTZS } from "@/lib/money";
 import { PaymentStatus } from "@/components/shop/PaymentStatus";
 
-export const metadata: Metadata = { robots: { index: false } };
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string; orderId: string }>;
+}): Promise<Metadata> {
+  const { locale, orderId } = await params;
+  const order = await db.order.findUnique({ where: { id: orderId }, select: { number: true } });
+  const t = await getTranslations({ locale, namespace: "status" });
+  return { ...(order && { title: t("title", { number: order.number }) }), robots: { index: false } };
+}
 
 export default async function StatusPage({
   params,

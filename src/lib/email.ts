@@ -1,6 +1,7 @@
 import "server-only";
 import { Resend } from "resend";
 import { sendWithRetry } from "./email-retry";
+import { isUndeliverableTestAddress } from "./email-domains";
 
 const apiKey = process.env.RESEND_API_KEY;
 const resend = apiKey ? new Resend(apiKey) : null;
@@ -11,7 +12,7 @@ export type SendEmailOptions = {
 };
 
 export async function sendEmail(to: string, subject: string, html: string, opts: SendEmailOptions = {}): Promise<void> {
-  if (!resend) {
+  if (!resend || isUndeliverableTestAddress(to)) {
     console.info(`[email:dev] to=${to} subject="${subject}"`);
     return;
   }

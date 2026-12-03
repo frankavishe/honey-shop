@@ -103,7 +103,7 @@
     "waitingTitle": "Angalia simu yako",
     "waitingBody": "Weka namba ya siri ya pesa ya simu kwenye {phone} ili kulipa {amount}. Ukurasa huu utajisasisha wenyewe.",
     "paidTitle": "Malipo yamepokelewa — asante!",
-    "paidBody": "Tunaandaa asali yako. Uthibitisho umetumwa kwa {email}.",
+    "paidBody": "Tunaandaa asali yako. Tutakutumia uthibitisho kwa barua pepe {email}.",
     "failedTitle": "Malipo hayajakamilika",
     "failedBody": "Malipo yamekataliwa au muda umeisha. Unaweza kujaribu tena kwa namba ile ile au nyingine.",
     "timeoutBody": "Bado hatujapokea uthibitisho. Kama umeidhinisha malipo, subiri kidogo; vinginevyo jaribu tena.",
